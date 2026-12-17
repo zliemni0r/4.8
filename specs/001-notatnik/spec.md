@@ -9,7 +9,7 @@ Dla użytkownika, który zapisuje kilka krótkich notatek dziennie po polsku na 
 ## Co robi
 1. Pokazuje pole na tytuł, pole na treść oraz akcję zapisu notatki.
 2. Wyświetla listę zapisanych notatek, od najnowszej na górze.
-3. Po zapisie dopisuje notatkę na początek pliku `notatki.md` w formacie z decyzji 0001 (UTF-8), najnowszą na górze.
+3. Po zapisie dopisuje notatkę na początek pliku `notatki.md` w bieżącym folderze roboczym programu (w formacie z decyzji 0001, UTF-8), najnowszą na górze.
 4. Po ponownym uruchomieniu wczytuje i wyświetla wszystkie notatki zapisane w pliku `notatki.md`.
 5. Po wybraniu notatki z listy pokazuje jej pełną treść w polu podglądu.
 
@@ -19,7 +19,7 @@ Dla użytkownika, który zapisuje kilka krótkich notatek dziennie po polsku na 
 - Nie posiada ustawień, motywów, kont użytkowników ani synchronizacji sieciowej.
 
 ## Kryteria akceptacji
-K1. Kiedy zapiszę notatkę z tytułem „Zakupy” i treścią „mleko”, to na początku pliku `notatki.md` pojawia się wpis `## RRRR-MM-DD GG:MM — Zakupy` z linią `mleko` pod nim, a pola tytułu i treści są gotowe na kolejny wpis. Sprawdzenie: otworzyć `notatki.md` w edytorze tekstu i sprawdzić pierwszy wpis.
+K1. Kiedy zapiszę notatkę z tytułem „Zakupy” i treścią „mleko”, to na początku pliku `notatki.md` pojawia się wpis `## RRRR-MM-DD GG:MM — Zakupy` z linią `mleko` pod nim, a pola tytułu i treści zostają wyczyszczone i są gotowe na kolejny wpis. Sprawdzenie: otworzyć `notatki.md` w edytorze tekstu i sprawdzić pierwszy wpis oraz puste pola formularza.
 K2. Kiedy zapiszę kolejno pięć notatek, to w pliku `notatki.md` znajduje się pięć wpisów, a pierwszym nagłówkiem od góry jest piąta notatka. Sprawdzenie: policzyć nagłówki `## ` w pliku i porównać pierwszy z ostatnio zapisanym.
 K3. Kiedy zapiszę notatkę z tytułem „Żółć” i treścią „zażółć gęślą jaźń”, to zarówno w `notatki.md`, jak i na liście w programie widać dokładne polskie znaki bez zniekształceń. Sprawdzenie: otworzyć plik w UTF-8 oraz sprawdzić listę w programie.
 K4. Kiedy zamknę i uruchomię program ponownie, to lista w programie pokazuje dokładnie tyle samo notatek, ile wpisów znajduje się w pliku `notatki.md`. Sprawdzenie: porównać liczbę wpisów w pliku i pozycji na liście.
