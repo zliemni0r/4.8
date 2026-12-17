@@ -7,12 +7,12 @@ Jedna osoba zapisuje krótkie notatki i szybko wraca do wcześniejszych wpisów.
 Dla użytkownika, który zapisuje kilka krótkich notatek dziennie po polsku na jednym komputerze.
 
 ## Co robi
-1. Pokazuje pole na tytuł, pole na treść oraz akcję zapisu notatki.
-2. Wyświetla listę zapisanych notatek, od najnowszej na górze.
-3. Po zapisie dopisuje notatkę na początek pliku `notatki.md` w bieżącym folderze roboczym programu (w formacie z decyzji 0001, UTF-8), najnowszą na górze. Notatka z niepustym tytułem i pustą treścią również jest zapisywana (zapisuje się sam nagłówek bez linii treści; decyzja 0002).
-4. Po ponownym uruchomieniu wczytuje i wyświetla wszystkie notatki zapisane w pliku `notatki.md`.
+1. Pokazuje pole na jednowierszowy tytuł, pole na wielowierszową treść oraz akcję zapisu notatki.
+2. Wyświetla listę zapisanych notatek (znacznik czasu i tytuł), od najnowszej na górze.
+3. Po zapisie przycina początkowe i końcowe białe znaki tytułu i dopisuje notatkę na początek pliku `notatki.md` w bieżącym folderze roboczym programu (UTF-8 bez BOM, z jedną pustą linią odstępu między wpisami, format z decyzji 0001), najnowszą na górze. Notatka z niepustym tytułem i pustą treścią również jest zapisywana (sam nagłówek bez linii treści; decyzja 0002). Po udanym zapisie czyści pola formularza, usuwa ewentualny komunikat błędu i zaznacza nową notatkę na górze listy.
+4. Po ponownym uruchomieniu wczytuje wszystkie wpisy z `notatki.md` (każda linia zaczynająca się od `## ` rozpoczyna wpis; przy ręcznie dopisanym nagłówku bez standardowej daty lub z łącznikiem `-` zachowuje jego treść na liście, a tekst przed pierwszym `## ` pomija). Jeśli istniejącego pliku nie można odczytać, program uruchamia się z pustą listą i pokazuje komunikat błędu po polsku bez nadpisywania pliku.
 5. Po wybraniu notatki z listy pokazuje jej pełną treść w polu podglądu.
-6. Jeśli zapis pliku `notatki.md` nie powiedzie się (np. plik jest zablokowany), program nie czyści pól formularza i pokazuje komunikat błędu po polsku (decyzja 0002).
+6. Jeśli zapis pliku `notatki.md` nie powiedzie się (np. plik jest zablokowany), program nie zmienia pliku, nie czyści pól formularza i pokazuje komunikat błędu po polsku (decyzja 0002).
 
 ## Czego nie robi
 - Nie wyszukuje i nie filtruje notatek.
