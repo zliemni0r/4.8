@@ -1,0 +1,32 @@
+# 001 — Notatnik: zapis i przegląd notatek
+
+## Cel
+Jedna osoba zapisuje krótkie notatki i szybko wraca do wcześniejszych wpisów. Program ma być szybszy w użyciu niż ręczne otwieranie i dopisywanie na początku pliku w edytorze tekstu oraz nie może niszczyć jego czytelności.
+
+## Dla kogo
+Dla użytkownika, który zapisuje kilka krótkich notatek dziennie po polsku na jednym komputerze.
+
+## Co robi
+1. Pokazuje pole na tytuł, pole na treść oraz akcję zapisu notatki.
+2. Wyświetla listę zapisanych notatek, od najnowszej na górze.
+3. Po zapisie dopisuje notatkę na początek pliku `notatki.md` w formacie z decyzji 0001 (UTF-8), najnowszą na górze.
+4. Po ponownym uruchomieniu wczytuje i wyświetla wszystkie notatki zapisane w pliku `notatki.md`.
+5. Po wybraniu notatki z listy pokazuje jej pełną treść w polu podglądu.
+
+## Czego nie robi
+- Nie wyszukuje i nie filtruje notatek.
+- Nie edytuje ani nie usuwa zapisanych notatek — do tego służy zwykły edytor tekstu.
+- Nie posiada ustawień, motywów, kont użytkowników ani synchronizacji sieciowej.
+
+## Kryteria akceptacji
+K1. Kiedy zapiszę notatkę z tytułem „Zakupy” i treścią „mleko”, to na początku pliku `notatki.md` pojawia się wpis `## RRRR-MM-DD GG:MM — Zakupy` z linią `mleko` pod nim, a pola tytułu i treści są gotowe na kolejny wpis. Sprawdzenie: otworzyć `notatki.md` w edytorze tekstu i sprawdzić pierwszy wpis.
+K2. Kiedy zapiszę kolejno pięć notatek, to w pliku `notatki.md` znajduje się pięć wpisów, a pierwszym nagłówkiem od góry jest piąta notatka. Sprawdzenie: policzyć nagłówki `## ` w pliku i porównać pierwszy z ostatnio zapisanym.
+K3. Kiedy zapiszę notatkę z tytułem „Żółć” i treścią „zażółć gęślą jaźń”, to zarówno w `notatki.md`, jak i na liście w programie widać dokładne polskie znaki bez zniekształceń. Sprawdzenie: otworzyć plik w UTF-8 oraz sprawdzić listę w programie.
+K4. Kiedy zamknę i uruchomię program ponownie, to lista w programie pokazuje dokładnie tyle samo notatek, ile wpisów znajduje się w pliku `notatki.md`. Sprawdzenie: porównać liczbę wpisów w pliku i pozycji na liście.
+K5. Kiedy pole tytułu jest puste lub zawiera same białe znaki, to akcja zapisu jest nieaktywna i nie zmienia pliku `notatki.md`. Sprawdzenie: spróbować zapisać bez tytułu oraz sprawdzić zawartość i czas modyfikacji pliku.
+K6. Kiedy plik `notatki.md` nie istnieje w chwili uruchomienia, to program uruchamia się bez błędu z pustą listą, a pierwszy zapis tworzy ten plik. Sprawdzenie: usunąć `notatki.md`, uruchomić program, a następnie zapisać jedną notatkę.
+K7. Zbudowanie projektu poleceniem `dotnet build` kończy się bez błędów. Sprawdzenie: uruchomić `dotnet build` i odczytać kod wyjścia oraz liczbę błędów.
+
+## Do ustalenia
+- [DO USTALENIA] Co ma się stać, gdy plik `notatki.md` jest w chwili zapisu otwarty lub zablokowany przez inny program albo zapis się nie powiedzie?
+- [DO USTALENIA] Czy notatka z samym tytułem (bez treści) ma być zapisywana, czy też pusta treść blokuje zapis?
