@@ -15,3 +15,7 @@ Sprawdzenie: `dotnet build Notatnik --no-restore` → `0` błędów; test zapisu
 ## 2026-12-17 — T04: układ okna
 Zbudowano układ w `Notatnik/MainWindow.axaml` po polsku: jednowierszowe pole `TytulPole`, wielowierszowe `TrescPole`, `ZapiszPrzycisk` (domyślnie nieaktywny), `KomunikatBledu`, `ListaNotatek` oraz `PodgladTresci` tylko do odczytu.
 Sprawdzenie: `dotnet build Notatnik --no-restore` → `Ostrzeżenia: 0, Liczba błędów: 0`; `dotnet run --project Notatnik --no-build` → `WindowProcessAlive=True`.
+
+## 2026-12-17 — T05: logika zapisu, listy i walidacji
+Podłączono w `Notatnik/MainWindow.axaml.cs` wczytywanie notatek przy starcie, reaktywną blokadę `ZapiszPrzycisk` przez obserwację `TextBox.TextProperty` (poprawione względem `TextChanged`, które nie reagowało synchronicznie przy zmianie właściwości `Text`), zapis z czyszczeniem pól oraz obsługę błędów I/O po polsku.
+Sprawdzenie: `dotnet build Notatnik --no-restore` → `Ostrzeżenia: 0, Liczba błędów: 0`; test okna `MainWindow`: `K6_StartEmptyList=0, FileExists=False`, `K5_EmptyTitleEnabled=False`, `K5_WhitespaceTitleEnabled=False`, `NonEmptyTitleEnabled=True`, `K1_AfterSaveFieldsCleared=True`, `K2_Headings=5`, `K4_RestartListCount=5, MatchesFile=True`, `K3_ZolcInList=True`.
