@@ -3,3 +3,7 @@
 ## 2026-12-17 — T01: szablon
 Wygenerowano projekt `Notatnik` szablonem `avalonia.app`, zmieniono `TargetFramework` z `net11.0` na `net10.0` (zainstalowane SDK to 9.0 i 10.0) oraz dodano `.gitignore` dla `bin/`, `obj/` i `notatki.md`.
 Sprawdzenie: `dotnet build Notatnik` → `Kompilacja powiodła się. Ostrzeżenia: 0, Liczba błędów: 0`; `dotnet run --project Notatnik --no-build` uruchomiło proces okna bez błędu (`WindowProcessAlive=True`).
+
+## 2026-12-17 — T02: model i odczyt notatek
+Dodano `Notatnik/Models/Notatka.cs` oraz `MagazynNotatek.Wczytaj()` w `Notatnik/Services/MagazynNotatek.cs`.
+Sprawdzenie: `dotnet build Notatnik --no-restore` → `Kompilacja powiodła się. Ostrzeżenia: 0, Liczba błędów: 0`; wczytanie brakującego pliku zwróciło `MissingCount=0`, a testowego pliku z trzema wpisami (w tym polskie znaki `Żółć`, pusta treść oraz ręczny nagłówek z `-`) zwróciło `LoadedCount=3` z zachowaniem pustej linii wewnątrz treści trzeciego wpisu.
