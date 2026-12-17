@@ -18,6 +18,7 @@ public partial class MainWindow : Window
         InitializeComponent();
 
         ListaNotatek.ItemsSource = _notatki;
+        ListaNotatek.SelectionChanged += ListaNotatek_SelectionChanged;
         TytulPole.PropertyChanged += TytulPole_PropertyChanged;
         ZapiszPrzycisk.Click += ZapiszPrzycisk_Click;
 
@@ -43,6 +44,13 @@ public partial class MainWindow : Window
             _notatki.Clear();
             PokazBlad($"Nie udało się odczytać pliku notatki.md: {ex.Message}");
         }
+    }
+
+    private void ListaNotatek_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        PodgladTresci.Text = ListaNotatek.SelectedItem is Notatka wybrana
+            ? wybrana.Tresc
+            : string.Empty;
     }
 
     private void TytulPole_PropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)

@@ -19,3 +19,7 @@ Sprawdzenie: `dotnet build Notatnik --no-restore` → `Ostrzeżenia: 0, Liczba b
 ## 2026-12-17 — T05: logika zapisu, listy i walidacji
 Podłączono w `Notatnik/MainWindow.axaml.cs` wczytywanie notatek przy starcie, reaktywną blokadę `ZapiszPrzycisk` przez obserwację `TextBox.TextProperty` (poprawione względem `TextChanged`, które nie reagowało synchronicznie przy zmianie właściwości `Text`), zapis z czyszczeniem pól oraz obsługę błędów I/O po polsku.
 Sprawdzenie: `dotnet build Notatnik --no-restore` → `Ostrzeżenia: 0, Liczba błędów: 0`; test okna `MainWindow`: `K6_StartEmptyList=0, FileExists=False`, `K5_EmptyTitleEnabled=False`, `K5_WhitespaceTitleEnabled=False`, `NonEmptyTitleEnabled=True`, `K1_AfterSaveFieldsCleared=True`, `K2_Headings=5`, `K4_RestartListCount=5, MatchesFile=True`, `K3_ZolcInList=True`.
+
+## 2026-12-17 — T06: podgląd treści wybranej notatki
+Podłączono `ListaNotatek.SelectionChanged` w `Notatnik/MainWindow.axaml.cs` do aktualizacji pola `PodgladTresci`.
+Sprawdzenie: `dotnet build Notatnik --no-restore` → `Ostrzeżenia: 0, Liczba błędów: 0`; po zapisie dwóch notatek wybranie indeksu `1` pokazało `'Treść pierwszej'`, a wybranie indeksu `0` `'Treść drugiej'`.
