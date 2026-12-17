@@ -62,6 +62,82 @@ public sealed class MagazynNotatek
         return notatki;
     }
 
+    public Notatka Zapisz(string tytul, string? tresc = null, DateTime? czas = null)
+    {
+        string oczyszczonyTytul = (tytul ?? string.Empty)
+            .Replace("\r", " ", StringComparison.Ordinal)
+            .Replace("\n", " ", StringComparison.Ordinal)
+            .Trim();
+
+        if (string.IsNullOrWhiteSpace(oczyszczonyTytul))
+        {
+            throw new ArgumentException("Tytuł notatki nie może być pusty.", nameof(tytul));
+        }
+
+        DateTime znacznikCzasu = czas ?? DateTime.Now;
+        string naglowek = $"{znacznikCzasu:yyyy-MM-dd HH:mm} — {oczyszczonyTytul}";
+        string znormalizowanaTresc = NormalizujTresc(tresc);
+
+        string nowyWpis = string.IsNullOrEmpty(znormalizowanaTresc)
+            ? $"{PrefiksNaglowka}{naglowek}"
+            : $"{PrefiksNaglowka}{naglowek}{Environment.NewLine}{znormalizowanaTresc}";
+
+        string pelnaSciezka = Path.GetFullPath(_sciezkaPliku);
+        string? katalog = Path.GetDirectoryName(pelnaSciezka);
+        if (!string.IsNullOrEmpty(katalog))
+        {
+            Directory.CreateDirectory(katalog);
+        }
+
+        string istniejacaTresc = File.Exists(pelnaSciezka)
+            ? File.ReadAllText(pelnaSciezka, Utf8BezBom).TrimStart('\r', '\n')
+            : string.Empty;
+
+        string docelowaTresc = string.IsNullOrEmpty(istniejacaTresc)
+            ? nowyWpis + Environment.NewLine
+            : $"{nowyWpis}{Environment.NewLine}{Environment.NewLine}{istniejacaTresc}";
+
+        string plikTymczasowy = Path.Combine(
+            katalog ?? ".",
+            $".{Path.GetFileName(pelnaSciezka)}.{Guid.NewGuid():N}.tmp");
+
+        try
+        {
+            File.WriteAllText(plikTymczasowy, docelowaTresc, Utf8BezBom);
+            File.Move(plikTymczasowy, pelnaSciezka, overwrite: true);
+        }
+        finally
+        {
+            if (File.Exists(plikTymczasowy))
+            {
+                try
+                {
+                    File.Delete(plikTymczasowy);
+                }
+                catch
+                {
+                    // Ignorujemy błąd sprzątania pliku tymczasowego, aby nie zamaskować właściwego wyjątku.
+                }
+            }
+        }
+
+        return new Notatka(naglowek, znormalizowanaTresc);
+    }
+
+    private static string NormalizujTresc(string? tresc)
+    {
+        if (string.IsNullOrEmpty(tresc))
+        {
+            return string.Empty;
+        }
+
+        return tresc
+            .Replace("\r\n", "\n", StringComparison.Ordinal)
+            .Replace("\r", "\n", StringComparison.Ordinal)
+            .Replace("\n", Environment.NewLine, StringComparison.Ordinal)
+            .TrimEnd('\r', '\n');
+    }
+
     private static Notatka ZbudujNotatke(string naglowek, List<string> linieTresci)
     {
         int ostatniaNiepusta = linieTresci.Count - 1;

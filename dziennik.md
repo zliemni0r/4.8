@@ -7,3 +7,7 @@ Sprawdzenie: `dotnet build Notatnik` → `Kompilacja powiodła się. Ostrzeżeni
 ## 2026-12-17 — T02: model i odczyt notatek
 Dodano `Notatnik/Models/Notatka.cs` oraz `MagazynNotatek.Wczytaj()` w `Notatnik/Services/MagazynNotatek.cs`.
 Sprawdzenie: `dotnet build Notatnik --no-restore` → `Kompilacja powiodła się. Ostrzeżenia: 0, Liczba błędów: 0`; wczytanie brakującego pliku zwróciło `MissingCount=0`, a testowego pliku z trzema wpisami (w tym polskie znaki `Żółć`, pusta treść oraz ręczny nagłówek z `-`) zwróciło `LoadedCount=3` z zachowaniem pustej linii wewnątrz treści trzeciego wpisu.
+
+## 2026-12-17 — T03: zapis na początek pliku
+Zaimplementowano `MagazynNotatek.Zapisz()` z dopisywaniem najnowszej notatki na górę pliku w UTF-8 bez BOM (`File.Move` z pliku tymczasowego, aby nie uszkodzić `notatki.md` przy blokadzie pliku).
+Sprawdzenie: `dotnet build Notatnik --no-restore` → `0` błędów; test zapisu 5 notatek: `K6_InitialMissingExists=False`, `K6_CreatedAfterSave=True`, `Utf8HasBom=False`, `K2_HeadingCount=5`, `K2_FirstHeading=## 2026-12-17 09:14 — Piąta`, `K3_LoadedPl=2026-12-17 09:11 — Żółć | zażółć gęślą jaźń`, `LockThrown=True, ContentUnchanged=True`.
