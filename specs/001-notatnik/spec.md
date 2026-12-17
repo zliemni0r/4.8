@@ -9,9 +9,10 @@ Dla użytkownika, który zapisuje kilka krótkich notatek dziennie po polsku na 
 ## Co robi
 1. Pokazuje pole na tytuł, pole na treść oraz akcję zapisu notatki.
 2. Wyświetla listę zapisanych notatek, od najnowszej na górze.
-3. Po zapisie dopisuje notatkę na początek pliku `notatki.md` w bieżącym folderze roboczym programu (w formacie z decyzji 0001, UTF-8), najnowszą na górze.
+3. Po zapisie dopisuje notatkę na początek pliku `notatki.md` w bieżącym folderze roboczym programu (w formacie z decyzji 0001, UTF-8), najnowszą na górze. Notatka z niepustym tytułem i pustą treścią również jest zapisywana (zapisuje się sam nagłówek bez linii treści; decyzja 0002).
 4. Po ponownym uruchomieniu wczytuje i wyświetla wszystkie notatki zapisane w pliku `notatki.md`.
 5. Po wybraniu notatki z listy pokazuje jej pełną treść w polu podglądu.
+6. Jeśli zapis pliku `notatki.md` nie powiedzie się (np. plik jest zablokowany), program nie czyści pól formularza i pokazuje komunikat błędu po polsku (decyzja 0002).
 
 ## Czego nie robi
 - Nie wyszukuje i nie filtruje notatek.
@@ -28,5 +29,4 @@ K6. Kiedy plik `notatki.md` nie istnieje w chwili uruchomienia, to program uruch
 K7. Zbudowanie projektu poleceniem `dotnet build` kończy się bez błędów. Sprawdzenie: uruchomić `dotnet build` i odczytać kod wyjścia oraz liczbę błędów.
 
 ## Do ustalenia
-- [DO USTALENIA] Co ma się stać, gdy plik `notatki.md` jest w chwili zapisu otwarty lub zablokowany przez inny program albo zapis się nie powiedzie?
-- [DO USTALENIA] Czy notatka z samym tytułem (bez treści) ma być zapisywana, czy też pusta treść blokuje zapis?
+Brak otwartych pytań (zamknięte decyzją 0002).
