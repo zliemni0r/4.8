@@ -2,8 +2,52 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="820" d:DesignHeight="560"
+        Width="820" Height="560" MinWidth="600" MinHeight="420"
         x:Class="Notatnik.MainWindow"
         Title="Notatnik">
-    Welcome to Avalonia!
+    <Grid RowDefinitions="Auto,*" Margin="16" RowSpacing="14">
+        <StackPanel Grid.Row="0" Spacing="8">
+            <TextBlock Text="Tytuł" FontWeight="SemiBold" />
+            <TextBox x:Name="TytulPole"
+                     PlaceholderText="Wpisz tytuł notatki"
+                     AcceptsReturn="False" />
+
+            <TextBlock Text="Treść" FontWeight="SemiBold" Margin="0,4,0,0" />
+            <TextBox x:Name="TrescPole"
+                     PlaceholderText="Wpisz treść notatki"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     MinHeight="110"
+                     MaxHeight="180" />
+
+            <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,4,0,0">
+                <Button x:Name="ZapiszPrzycisk"
+                        Content="Zapisz notatkę"
+                        IsEnabled="False" />
+                <TextBlock x:Name="KomunikatBledu"
+                           VerticalAlignment="Center"
+                           Foreground="#C62828"
+                           TextWrapping="Wrap"
+                           IsVisible="False" />
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="2*,3*" ColumnSpacing="14">
+            <Grid Grid.Column="0" RowDefinitions="Auto,*" RowSpacing="6">
+                <TextBlock Grid.Row="0" Text="Zapisane notatki" FontWeight="SemiBold" />
+                <ListBox Grid.Row="1" x:Name="ListaNotatek" />
+            </Grid>
+
+            <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="6">
+                <TextBlock Grid.Row="0" Text="Podgląd treści" FontWeight="SemiBold" />
+                <TextBox Grid.Row="1"
+                         x:Name="PodgladTresci"
+                         IsReadOnly="True"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         PlaceholderText="Wybierz notatkę z listy, aby zobaczyć jej treść" />
+            </Grid>
+        </Grid>
+    </Grid>
 </Window>

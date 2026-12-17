@@ -11,3 +11,7 @@ Sprawdzenie: `dotnet build Notatnik --no-restore` → `Kompilacja powiodła się
 ## 2026-12-17 — T03: zapis na początek pliku
 Zaimplementowano `MagazynNotatek.Zapisz()` z dopisywaniem najnowszej notatki na górę pliku w UTF-8 bez BOM (`File.Move` z pliku tymczasowego, aby nie uszkodzić `notatki.md` przy blokadzie pliku).
 Sprawdzenie: `dotnet build Notatnik --no-restore` → `0` błędów; test zapisu 5 notatek: `K6_InitialMissingExists=False`, `K6_CreatedAfterSave=True`, `Utf8HasBom=False`, `K2_HeadingCount=5`, `K2_FirstHeading=## 2026-12-17 09:14 — Piąta`, `K3_LoadedPl=2026-12-17 09:11 — Żółć | zażółć gęślą jaźń`, `LockThrown=True, ContentUnchanged=True`.
+
+## 2026-12-17 — T04: układ okna
+Zbudowano układ w `Notatnik/MainWindow.axaml` po polsku: jednowierszowe pole `TytulPole`, wielowierszowe `TrescPole`, `ZapiszPrzycisk` (domyślnie nieaktywny), `KomunikatBledu`, `ListaNotatek` oraz `PodgladTresci` tylko do odczytu.
+Sprawdzenie: `dotnet build Notatnik --no-restore` → `Ostrzeżenia: 0, Liczba błędów: 0`; `dotnet run --project Notatnik --no-build` → `WindowProcessAlive=True`.
